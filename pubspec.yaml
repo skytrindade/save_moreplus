@@ -16,6 +16,10 @@ dependencies:
   form_validator: ^2.1.1
   get: ^4.7.2
   get_storage: ^2.1.1
+  flutter_animate: ^4.5.0
+  smooth_page_indicator: ^1.1.0
+  percent_indicator: ^4.2.3
+  shimmer: ^3.0.0
 
 dev_dependencies:
   flutter_lints: ^5.0.0
@@ -24,3 +28,7 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/
+    - assets/images/

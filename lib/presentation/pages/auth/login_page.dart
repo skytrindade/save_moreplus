@@ -199,9 +199,9 @@ class _LoginPageState extends State<LoginPage> {
                     const SizedBox(width: AppDimensions.spacingMd),
                     Expanded(
                       child: _buildSocialButton(
-                        icon: Icons.close,
-                        label: 'X',
-                        onPressed: () => _handleSocialLogin('X'),
+                        icon: Icons.apple,
+                        label: 'Apple',
+                        onPressed: () => _handleSocialLogin('Apple'),
                       ),
                     ),
                   ],

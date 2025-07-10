@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:save_more/app/routes/route_names.dart';
 import 'package:save_more/app/theme/app_colors.dart';
 import 'package:save_more/app/theme/app_dimensions.dart';
 import 'package:save_more/app/theme/app_images.dart';
@@ -57,12 +58,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
         curve: Curves.easeInOut,
       );
     } else {
-      //Get.offAllNamed(RouteNames.login);
+      Get.offAllNamed(RouteNames.home);
     }
   }
 
   void _skipOnboarding() {
-   // Get.offAllNamed(RouteNames.login);
+   Get.offAllNamed(RouteNames.login);
+ 
   }
 
   @override
@@ -129,8 +131,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
         children: [
           // Icon
           Container(
-            width: 120,
-            height: 120,
+            width: 300,
+            height: 300,
             decoration: BoxDecoration(
               color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(AppDimensions.radiusXl),

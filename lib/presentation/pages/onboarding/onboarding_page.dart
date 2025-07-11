@@ -58,7 +58,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         curve: Curves.easeInOut,
       );
     } else {
-      Get.offAllNamed(RouteNames.home);
+      Get.offAllNamed(RouteNames.otpVerification);
     }
   }
 

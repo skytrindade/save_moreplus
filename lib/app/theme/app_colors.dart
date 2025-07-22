@@ -25,6 +25,11 @@ class AppColors {
   static const Color success = Color(0xFF10B981); // Emerald-500
   static const Color info = Color(0xFF3B82F6); // Blue-500
   
+
+  // Text Colors
+
+
+
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [primary, primaryLight],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
+import 'package:save_more/app/app_bindings.dart';
 import 'package:save_more/app/routes/app_routes.dart';
 import 'package:save_more/app/routes/route_names.dart';
 import 'package:save_more/app/theme/app_theme.dart';
@@ -15,13 +16,11 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Flutter Demo',
+      title: 'Save More',
       theme: AppTheme.lightTheme,
       initialRoute: RouteNames.splash,
       getPages: AppRoutes.routes,
-     // theme: ThemeData(
-       // colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-     //),
+      initialBinding: AppBinding(),
       home: const OnboardingPage(),
     );
   }

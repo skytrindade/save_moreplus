@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:save_more/app/theme/app_colors.dart';
-import 'package:save_more/app/theme/app_text_styles.dart';
-import 'package:save_more/app/theme/app_dimensions.dart';
 import 'package:save_more/app/routes/route_names.dart';
+import 'package:save_more/app/theme/app_colors.dart';
+import 'package:save_more/app/theme/app_dimensions.dart';
+import 'package:save_more/app/theme/app_text_styles.dart';
+import 'package:save_more/presentation/controllers/auth_controller.dart';
 import 'package:save_more/presentation/widgets/common/custom_button.dart';
 import 'package:save_more/presentation/widgets/common/custom_text_field.dart';
 
@@ -15,36 +16,24 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
-  bool _isLoading = false;
-  bool _rememberMe = false;
+    final controller = Get.find<AuthController>();
+    final _formKey = GlobalKey<FormState>();
+    final _emailController = TextEditingController();
+    final _passwordController = TextEditingController();
+    bool _rememberMe = false;
+    
 
-  @override
-  void dispose() {
-    _emailController.dispose();
-    _passwordController.dispose();
-    super.dispose();
-  }
-
-  void _handleLogin() async {
-    if (_formKey.currentState?.validate() ?? false) {
-      setState(() {
-        _isLoading = true;
-      });
-
-      // Simulate API call
-      await Future.delayed(const Duration(seconds: 2));
-
-      setState(() {
-        _isLoading = false;
-      });
-
-      // Navigate to home
-      Get.offAllNamed(RouteNames.home);
+    void _handleLogin() async {
+      if (_formKey.currentState?.validate() ?? false) {
+        await controller.signIn(
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
+        if (controller.user != null) {
+          Get.offAllNamed(RouteNames.home);
+        }
+      }
     }
-  }
 
   void _handleSignup() {
     Get.toNamed(RouteNames.signup);
@@ -153,10 +142,12 @@ class _LoginPageState extends State<LoginPage> {
                 const SizedBox(height: AppDimensions.spacingLg),
                 
                 // Login button
-                CustomButton(
-                  text: 'Sign In',
-                  onPressed: _handleLogin,
-                  isLoading: _isLoading,
+                Obx(
+                  () => CustomButton(
+                    text: 'Sign In',
+                    onPressed: _handleLogin,
+                    isLoading: controller.isLoading.value,
+                  ),
                 ),
                 
                 const SizedBox(height: AppDimensions.spacingMd),

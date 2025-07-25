@@ -68,7 +68,7 @@ class _HomePageState extends State<HomePage> {
               Get.toNamed(RouteNames.profile);
             },
             child: const CircleAvatar(
-              backgroundImage: NetworkImage('https://placeimg.com/640/480/people'),
+              backgroundImage: NetworkImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7csvPWMdfAHEAnhIRTdJKCK5SPK4cHfskow&s'),
             ),
           ),
         ),

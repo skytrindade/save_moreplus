@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:save_more/app/routes/route_names.dart';
@@ -8,7 +9,6 @@ import 'package:save_more/app/theme/app_images.dart';
 import 'package:save_more/app/theme/app_text_styles.dart';
 import 'package:save_more/presentation/models/onboarding_item.dart';
 import 'package:save_more/presentation/widgets/common/custom_button.dart';
-
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -24,17 +24,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
   final List<OnboardingItem> _items = [
     OnboardingItem(
       title: 'Set Your Goals',
-      description: 'Set savings goals, record your progress, and achieve your dreams faster.',
+      description:
+          'Set savings goals, record your progress, and achieve your dreams faster.',
       icon: AppImages.fig_goals,
     ),
     OnboardingItem(
       title: 'Track & Achieve',
-      description: 'Easily monitor goals, record income and expenses, and witness your progress.',
+      description:
+          'Easily monitor goals, record income and expenses, and witness your progress.',
       icon: AppImages.fig_calender,
     ),
     OnboardingItem(
       title: 'Unlock Premium',
-      description: 'Upgrade to Premium for advanced features to get more benefits.',
+      description:
+          'Upgrade to Premium for advanced features to get more benefits.',
       icon: AppImages.fig_save,
     ),
   ];
@@ -63,8 +66,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   void _skipOnboarding() {
-   Get.offAllNamed(RouteNames.login);
- 
+    Get.offAllNamed(RouteNames.login);
   }
 
   @override
@@ -89,7 +91,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ),
               ),
             ),
-            
+
             // Page content
             Expanded(
               child: PageView.builder(
@@ -105,15 +107,18 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 },
               ),
             ),
-            
+
             // Page indicators
             _buildPageIndicators(),
-            
+
             // Navigation buttons
             Padding(
               padding: const EdgeInsets.all(AppDimensions.paddingMd),
               child: CustomButton(
-                text: _currentPage == _items.length - 1 ? 'Get Started' : 'Continue',
+                text:
+                    _currentPage == _items.length - 1
+                        ? 'Get Started'
+                        : 'Continue',
                 onPressed: _nextPage,
               ),
             ),
@@ -137,22 +142,20 @@ class _OnboardingPageState extends State<OnboardingPage> {
               color: AppColors.primary.withOpacity(0.1),
               borderRadius: BorderRadius.circular(AppDimensions.radiusXl),
             ),
-            child: SvgPicture.asset(
-              item.icon,
-            ),
+            child: SvgPicture.asset(item.icon),
           ),
-          
+
           const SizedBox(height: AppDimensions.spacingXl),
-          
+
           // Title
           Text(
             item.title,
             style: AppTextStyles.h2,
             textAlign: TextAlign.center,
           ),
-          
+
           const SizedBox(height: AppDimensions.spacingMd),
-          
+
           // Description
           Text(
             item.description,
@@ -173,18 +176,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: List.generate(
           _items.length,
-          (index) => Container(
-            margin: const EdgeInsets.symmetric(horizontal: AppDimensions.spacingXs),
-            width: _currentPage == index ? 24 : 8,
-            height: 8,
-            decoration: BoxDecoration(
-              color: _currentPage == index ? AppColors.primary : AppColors.onSurfaceVariant,
-              borderRadius: BorderRadius.circular(AppDimensions.radiusRound),
-            ),
-          ),
+          (index) =>
+              Container(
+                margin: const EdgeInsets.symmetric(
+                  horizontal: AppDimensions.spacingXs,
+                ),
+                width: _currentPage == index ? 24 : 8,
+                height: 8,
+                decoration: BoxDecoration(
+                  color:
+                      _currentPage == index
+                          ? AppColors.primary
+                          : AppColors.onSurfaceVariant,
+                  borderRadius: BorderRadius.circular(
+                    AppDimensions.radiusRound,
+                  ),
+                ),
+              ),
         ),
       ),
     );
   }
 }
-

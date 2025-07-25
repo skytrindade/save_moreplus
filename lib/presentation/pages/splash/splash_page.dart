@@ -1,5 +1,6 @@
 // lib/presentation/pages/splash/splash_page.dart
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:save_more/app/theme/app_dimensions.dart';
 import 'package:save_more/app/theme/app_colors.dart';
@@ -51,8 +52,8 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
   }
 
   void _navigateToNext() {
-    Future.delayed(const Duration(seconds: 3), () {
-      Get.offAllNamed(RouteNames.onboarding);
+    Future.delayed(const Duration(seconds: 10), () {
+      Get.offAllNamed(RouteNames.login);
     });
   }
 
@@ -99,7 +100,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
                           Icons.account_balance_wallet_outlined,
                           size: 60,
                           color: AppColors.primary,
-                        ),
+                        ).animate().scale(duration: Durations.extralong4),
                       ),
                       const SizedBox(height: AppDimensions.spacingXl),
                       

@@ -34,7 +34,7 @@ class AuthController extends GetxController {
     }
   }
 
-  Future<void> signUp({required String email, required String password}) async {
+  Future<void> signUp({ required String email, required String password}) async {
     isLoading.value = true;
     try {
       final user = await _authRepository.signUpWithEmail(

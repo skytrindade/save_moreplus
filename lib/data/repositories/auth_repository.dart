@@ -19,6 +19,7 @@ class AuthRepository {
     required String password,
   }) async {
     final response = await _supabase.auth.signUp(
+      
       email: email,
       password: password,
     );

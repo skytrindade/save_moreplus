@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:form_validator/form_validator.dart';
 import 'package:get/get.dart';
-import 'package:save_more/app/theme/app_colors.dart';
-import 'package:save_more/app/theme/app_text_styles.dart';
-import 'package:save_more/app/theme/app_dimensions.dart';
 import 'package:save_more/app/routes/route_names.dart';
+import 'package:save_more/app/theme/app_colors.dart';
+import 'package:save_more/app/theme/app_dimensions.dart';
+import 'package:save_more/app/theme/app_text_styles.dart';
+import 'package:save_more/presentation/controllers/auth_controller.dart';
 import 'package:save_more/presentation/widgets/common/custom_button.dart';
 import 'package:save_more/presentation/widgets/common/custom_text_field.dart';
 
@@ -16,20 +18,22 @@ class SignupPage extends StatefulWidget {
 
 class _SignupPageState extends State<SignupPage> {
   final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _isLoading = false;
+  final AuthController _authController = Get.find();
   bool _agreeToTerms = false;
 
   @override
   void dispose() {
+    _nameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
   }
 
-  void _handleSignUp() async {
-    if (_formKey.currentState?.validate() ?? false) {
+  void _onSignUp() {
+    if (_formKey.currentState!.validate()) {
       if (!_agreeToTerms) {
         Get.snackbar(
           'Terms & Conditions',
@@ -38,20 +42,10 @@ class _SignupPageState extends State<SignupPage> {
         );
         return;
       }
-
-      setState(() {
-        _isLoading = true;
-      });
-
-      // Simulate API call
-      await Future.delayed(const Duration(seconds: 2));
-
-      setState(() {
-        _isLoading = false;
-      });
-
-      // Navigate to home or OTP verification
-      Get.offAllNamed(RouteNames.home);
+      _authController.signUp( email: 
+        _emailController.text, password: 
+        _passwordController.text,
+      );
     }
   }
 
@@ -67,6 +61,7 @@ class _SignupPageState extends State<SignupPage> {
   void _handleSignIn() {
     Get.toNamed(RouteNames.login);
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -96,58 +91,78 @@ class _SignupPageState extends State<SignupPage> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingMd),
-                
+
                 Text(
                   'Start your savings journey',
                   style: AppTextStyles.bodyMedium.copyWith(
                     color: Colors.grey[600],
                   ),
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingXl),
-                
+
+                // Name field
+                CustomTextField(
+                  label: 'Full Name',
+                  controller: _nameController,
+                  prefixIcon: const Icon(Icons.person_outline),
+                  hintText: 'John Doe',
+                  validator: ValidationBuilder().required('Name is required').build(),
+                ),
+
+                const SizedBox(height: AppDimensions.spacingMd),
+
                 // Email field
                 CustomTextField(
                   label: 'Email',
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Icon(Icons.email_outlined),
+                  prefixIcon: const Icon(Icons.email_outlined),
                   hintText: 'exemplo@email.com',
-                  validator: (value) {
-                    if (value?.isEmpty ?? true) {
-                      return 'Please enter your email';
-                    }
-                    if (!GetUtils.isEmail(value!)) {
-                      return 'Please enter a valid email';
-                    }
-                    return null;
-                  },
+                  validator: ValidationBuilder()
+                      .required('Email is required')
+                      .email('Enter a valid email')
+                      .build(),
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingMd),
-                
+
                 // Password field
                 CustomTextField(
                   label: 'Password',
                   controller: _passwordController,
                   obscureText: true,
-                 // prefixIcon: Icons.lock_outline,
+                  prefixIcon: const Icon(Icons.lock_outline),
+                  hintText: '••••••••••••',
+                  validator: ValidationBuilder()
+                      .required('Password is required')
+                      .minLength(6, 'Password must be at least 6 characters')
+                      .build(),
+                ),
+
+                const SizedBox(height: AppDimensions.spacingMd),
+
+                // Confirm Password field
+                CustomTextField(
+                  label: 'Confirm Password',
+                  obscureText: true,
+                  prefixIcon: const Icon(Icons.lock_outline),
                   hintText: '••••••••••••',
                   validator: (value) {
-                    if (value?.isEmpty ?? true) {
-                      return 'Please enter your password';
+                    if (value == null || value.isEmpty) {
+                      return 'Please confirm your password';
                     }
-                    if (value!.length < 6) {
-                      return 'Password must be at least 6 characters';
+                    if (value != _passwordController.text) {
+                      return 'Passwords do not match';
                     }
                     return null;
                   },
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingMd),
-                
+
                 // Terms and conditions checkbox
                 Row(
                   children: [
@@ -182,9 +197,9 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingMd),
-                
+
                 // Sign up already have account
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -205,15 +220,16 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingMd),
-                
+
                 // Or divider
                 Row(
                   children: [
                     const Expanded(child: Divider()),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.paddingMd),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: AppDimensions.paddingMd),
                       child: Text(
                         'or continue with',
                         style: AppTextStyles.bodySmall.copyWith(
@@ -224,9 +240,9 @@ class _SignupPageState extends State<SignupPage> {
                     const Expanded(child: Divider()),
                   ],
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingMd),
-                
+
                 // Social login buttons
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -249,14 +265,17 @@ class _SignupPageState extends State<SignupPage> {
                     ),
                   ],
                 ),
-                
+
                 const SizedBox(height: AppDimensions.spacingXl),
-                
+
                 // Sign up button
-                CustomButton(
-                  text: 'Sign up',
-                  onPressed: _handleSignUp,
-                  isLoading: _isLoading,
+                Obx(
+                  () => _authController.isLoading.value
+                      ? const Center(child: CircularProgressIndicator())
+                      : CustomButton(
+                          text: 'Sign Up',
+                          onPressed: _onSignUp,
+                        ),
                 ),
               ],
             ),
@@ -284,3 +303,4 @@ class _SignupPageState extends State<SignupPage> {
     );
   }
 }
+

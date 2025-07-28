@@ -114,7 +114,7 @@ class _SignupPageState extends State<SignupPage> {
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icon(Icons.email_outlined),
-                  hintText: 'andrew.ainsley@yourdomain.com',
+                  hintText: 'exemplo@email.com',
                   validator: (value) {
                     if (value?.isEmpty ?? true) {
                       return 'Please enter your email';

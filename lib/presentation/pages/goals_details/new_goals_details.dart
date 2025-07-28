@@ -12,7 +12,7 @@ import 'package:save_more/presentation/widgets/common/custom_app_bar.dart';
 import 'package:save_more/presentation/widgets/common/custom_loading_btn.dart';
 
 class GoalDetailsPage extends GetView<GoalController> {
-  const GoalDetailsPage({Key? key}) : super(key: key);
+  const GoalDetailsPage({super.key});
 
   @override
   Widget build(BuildContext context) {

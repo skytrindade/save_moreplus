@@ -6,6 +6,7 @@ import 'package:save_more/app/theme/app_dimensions.dart';
 import 'package:save_more/app/theme/app_colors.dart';
 import 'package:save_more/app/theme/app_text_styles.dart';
 import 'package:save_more/app/routes/route_names.dart';
+import 'package:save_more/presentation/controllers/auth_controller.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -52,8 +53,13 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
   }
 
   void _navigateToNext() {
-    Future.delayed(const Duration(seconds: 10), () {
-      Get.offAllNamed(RouteNames.login);
+    Future.delayed(const Duration(seconds: 3), () {
+      final authController = Get.find<AuthController>();
+      if (authController.user != null) {
+        Get.offAllNamed(RouteNames.home);
+      } else {
+        Get.offAllNamed(RouteNames.login);
+      }
     });
   }
 

@@ -103,17 +103,6 @@ class _SignupPageState extends State<SignupPage> {
 
                 const SizedBox(height: AppDimensions.spacingXl),
 
-                // Name field
-                CustomTextField(
-                  label: 'Full Name',
-                  controller: _nameController,
-                  prefixIcon: const Icon(Icons.person_outline),
-                  hintText: 'John Doe',
-                  validator: ValidationBuilder().required('Name is required').build(),
-                ),
-
-                const SizedBox(height: AppDimensions.spacingMd),
-
                 // Email field
                 CustomTextField(
                   label: 'Email',

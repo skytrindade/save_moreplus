@@ -58,7 +58,7 @@ class _SplashPageState extends State<SplashPage> with SingleTickerProviderStateM
       if (authController.user != null) {
         Get.offAllNamed(RouteNames.home);
       } else {
-        Get.offAllNamed(RouteNames.login);
+        Get.offAllNamed(RouteNames.getsStarted);
       }
     });
   }
